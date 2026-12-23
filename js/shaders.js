@@ -50,7 +50,7 @@ export const MULTI = HEAD + AIR + `in vec2 vP; out vec4 o; uniform sampler2D uT;
   o=vec4(L2/(1.-F),1.); }`;
 
 export const SKY = HEAD + AIR + UNPROJECT + `in vec2 vP; out vec4 o; uniform sampler2D uT,uM; uniform vec3 uCam,uSun; uniform float uExpose; void main(){
-  vec3 d=ray(vP), p=uCam; float R0=length(p);
+  vec3 d=ray(vP), p=uCam; float R0=length(p); if(R0<RG+.3){ vec3 up=p/R0; d=normalize(d+up*max(0.,.003-dot(d,up))); }
   if (R0>RT){ float t=hit(p,d,RT); if(t<0.){ o=vec4(0.,0.,0.,1.); return; } p+=d*t; }
   float g=hit(p,d,RG), Z=g>0.?g:hit(p,d,RT); if (R0<RG+30.) Z=min(Z,900.);
   float c=dot(d,uSun), pr=3./(16.*PI)*(1.+c*c), G=.8, pm=3./(8.*PI)*(1.-G*G)*(1.+c*c)/((2.+G*G)*pow(1.+G*G-2.*G*c,1.5));

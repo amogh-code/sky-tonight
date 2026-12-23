@@ -192,7 +192,7 @@ class App {
     const C = cam.compute(this.sim, W / H), sun = sunDirection(this.sim), o = C.o, sa = altitude(o, sun) / DEG;
     if (!this.skyAt || Math.abs(this.skyAt - this.sim) > 3e4 || this.skyPlace !== this.place) this.heavens();
     const pair = this.pair = this.engine.at(this.sim, this.speed, a => R.snap(a)); if (pair && this.shown !== pair.a) { R.setSnaps(pair.a.buf, pair.b.buf); this.shown = pair.a; }
-    const air = 1 - smooth(20, 200, C.h), limit = eyeLimit(sa, this.dark), night = 1 - smooth(-14, -4, sa);
+    const air = 1 - smooth(3, 90, C.h), limit = eyeLimit(sa, this.dark), night = 1 - smooth(-14, -4, sa);
     const aim = this.lesson?.shift ? this.lesson.shift[innerWidth < 760 ? 1 : 0] : 0; this.shift = still ? aim : mix(this.shift || 0, aim, 1 - Math.exp(-dt * 4)); const v = this.view = { shift: this.shift, cam: C, W, H, dpr, sun, moon: this.moon, zenith: o.up, north: o.north, east: o.east, stars: this.prec, turn: sidereal(this.sim), time: clock, sunAlt: sa,
       dayness: smooth(-9, 6, sa), glow: [1, .5, .13, .02][this.dark] * night, milk: mix([.0, .02, .34, .75][this.dark] * smooth(-10, -17, sa), .11, 1 - air), sunSize: mix(.017, .012, 1 - air),
       expose: mix(curve([[-20, 1400], [-12, 1500], [-8, 900], [-4, 170], [0, 32], [6, 13], [20, 9.5], [60, 8.5]], sa), 5.2, 1 - air), earthLight: mix(4, 3.1, 1 - air), limit, starLimit: mix(Math.min(limit + .5, 6.6), 6, 1 - air), starGain: mix(1, .8, 1 - air), mask: this.lesson?.mask ?? this.mask, ghost: this.lesson?.ghost ?? 1, eyeOnly: this.eyeOnly, s: pair?.s ?? 0, span: pair?.span ?? 60, tail: clamp(Math.abs(this.speed) * .8, 24, 130) / (pair?.span ?? 60), lean: this.lean };
