@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sky tonight</title>
+<meta name="description" content="Every satellite over your head, live. Pull down the sun and watch them light up.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:title" content="Sky tonight">
+<meta property="og:description" content="Pull down the sun and watch the satellites over your head light up.">
+<meta property="og:image" content="https://amogh-code.github.io/sky-tonight/shots/dusk.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1226'/%3E%3Cpath d='M4 25C10 12 19 7 27 6' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='27' cy='6' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sky tonight">
+<link rel="preload" href="assets/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="https://amogh-code.github.io/signature.js" data-ink="light" defer></script>
+</head>
+<body>
+<canvas id="sky" data-busy tabindex="0" aria-label="The sky over you. Drag to look around, or use the arrow keys."></canvas>
+<canvas id="over" aria-hidden="true"></canvas>
+
+<header id="top">
+  <h1 id="say" aria-live="polite"></h1>
+  <div id="count" hidden><p><b id="seen">0</b><span>you can see</span></p><p class="all"><b id="all">0</b><span>overhead</span></p></div>
+</header>
+
+<nav id="menu" aria-label="Things to do">
+  <button id="play" data-touch>Play</button>
+  <button id="what" data-touch>What was that?</button>
+  <button id="set" data-touch>My sky</button>
+  <button id="about" data-touch aria-label="What this is">?</button>
+</nav>
+
+<div id="lift" role="slider" tabindex="0" aria-label="Height of your view" aria-valuemin="0" aria-valuemax="60000" aria-valuenow="0"><canvas></canvas></div>
+
+<section id="lesson" hidden><div id="tools"></div><p id="note" aria-live="polite"></p><button id="leave" data-touch>Back to the sky</button></section>
+
+<aside id="card" hidden aria-live="polite"></aside>
+
+<footer id="time">
+  <button id="film" aria-label="Play the whole night" data-touch><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+  <div id="ribbon" role="slider" tabindex="0" aria-label="Time tonight"><canvas></canvas></div>
+  <button id="now" hidden data-touch>Now</button>
+</footer>
+
+<dialog id="sheet"><button id="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="page"></div></dialog>
+<noscript>This page draws the sky with JavaScript. Please turn it on.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

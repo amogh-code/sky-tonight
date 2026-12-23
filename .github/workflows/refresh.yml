@@ -1,0 +1,46 @@
+# Fetches fresh orbits and publishes the site. The orbits are never committed, so the repo doesn't grow.
+name: Refresh the sky
+on:
+  schedule:
+    - cron: '17 1,7,13,19 * * *'   # four times a day; CelesTrak itself updates every two hours
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write, actions: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - name: Fetch orbits, or keep the last good copy
+        env: { SITE: 'https://amogh-code.github.io/sky-tonight' }
+        run: |
+          mkdir -p old
+          if curl -fsS -m 60 -o old/s "$SITE/data/sky.bin.gz" && curl -fsS -m 60 -o old/i "$SITE/data/info.json"; then
+            mv old/i old/live.json; live=$(node -p "Date.parse(require('./old/live.json').made)")
+            here=$(node -p "Date.parse(require('./data/info.json').made)")
+            if [ "$live" -gt "$here" ]; then cp old/s data/sky.bin.gz; cp old/live.json data/info.json; fi
+          else live=0; fi
+          # CelesTrak allows one download per list every two hours. A push soon after a refresh uses the copy we have.
+          now=$(node -p 'Date.now()')
+          if [ $((now - live)) -gt 7500000 ]; then node tools/build-data.mjs || echo "::warning::CelesTrak did not answer. The site keeps its last good copy."; else echo "The live copy is fresh enough."; fi
+          rm -rf old; cat data/info.json
+      - name: Collect the site
+        run: |
+          mkdir site && cp -r index.html style.css sw.js app.webmanifest js vendor assets data shots project.json LICENSE site/
+          touch site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Keep the schedule switched on
+        if: github.event_name == 'schedule'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/enable" || true

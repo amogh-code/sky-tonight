@@ -1,0 +1,57 @@
+{
+  "title": "Sky tonight",
+  "words": "Satellites overhead",
+  "what": [
+    "Every satellite above you, live, drawn on the sky you would really see.",
+    "Pull down the sun and the lights come out. Tap one to learn what it is, then ride the lift from your street to 60,000 km and see all of them at once.",
+    "The unusual part is that it knows what your eyes can see. Around a thousand satellites are above you at any moment, and most nights you could spot a handful. It works out which ones, and why."
+  ],
+  "pictures": [
+    { "src": "shots/dusk.jpg", "say": "Dusk over Bengaluru" },
+    { "src": "shots/wild.jpg", "say": "Midnight, far from the city" },
+    { "src": "shots/orbit.jpg", "say": "All of them at once" },
+    { "src": "shots/phone.jpg", "say": "How your phone finds you" },
+    { "src": "shots/break.jpg", "say": "One break-up, a month later" }
+  ],
+  "use": [
+    "Pull down the sun.",
+    "Tap any light to see what it is, how high and how fast.",
+    "Drag the lift on the right to leave the ground.",
+    "Press Play for six things to try, from throwing a ball into orbit to breaking a satellite.",
+    "Saw something odd outside? Press What was that, then swipe the way it went."
+  ],
+  "built": [
+    "Every orbit is a handful of public numbers, turned into a position in your browser. Two background threads run the same maths the trackers use for about 16,000 objects every minute, and the graphics card fills in the motion between, so it stays smooth.",
+    "The sky is computed, not painted. Sunlight is scattered through air, dust and ozone for the real position of the Sun, so dusk looks right in Bengaluru and in Reykjavík.",
+    "One camera goes all the way from the street to deep space. The wide view you need on the ground slowly turns into an ordinary camera as you rise, so nothing ever cuts.",
+    "Seeing is three questions. Is it up, is it still in sunlight, and is it brighter than your sky? City, suburb, village and wild each have their own answer.",
+    "A scheduled job fetches the orbits four times a day and packs them into one half-megabyte file. If it fails, the site keeps the last good copy and says how old it is."
+  ],
+  "stack": [
+    { "name": "WebGL 2", "why": "draws the air, the Earth and every satellite" },
+    { "name": "satellite.js", "why": "the SGP4 orbit maths" },
+    { "name": "Astronomy Engine", "why": "places the Moon and planets" },
+    { "name": "Web Workers", "why": "keep the orbit maths away from the picture" },
+    { "name": "GitHub Actions", "why": "fetches fresh orbits four times a day" },
+    { "name": "Plain JavaScript", "why": "no framework and no build step" }
+  ],
+  "research": [
+    { "text": "Satellites get listed in a new format, because the old one ran out of numbers in July 2026.", "source": "CelesTrak, usage policy", "url": "https://celestrak.org/usage-policy.php" },
+    { "text": "Each big fleet has a measured average brightness, so a Starlink and a Guowang satellite are not treated the same.", "source": "Mallama and Cole, MNRAS Letters, 2025", "url": "https://academic.oup.com/mnrasl/article/544/1/L15/8251664" },
+    { "text": "Newly launched Starlinks are far brighter while they climb. That is why the trains are so easy to see.", "source": "Mallama and others, 2024", "url": "https://arxiv.org/abs/2405.12007" },
+    { "text": "The orbit code was checked against 666 published positions and agrees to within a millimetre.", "source": "Vallado and others, Revisiting Spacetrack Report #3", "url": "https://celestrak.org/publications/AIAA/2006-6753/" },
+    { "text": "The colours of dusk come from a method made for films and games.", "source": "Hillaire, 2020", "url": "https://sebh.github.io/publications/egsr2020.pdf" },
+    { "text": "The Milky Way is a real map of 1.7 billion stars.", "source": "NASA, Deep Star Maps 2020", "url": "https://svs.gsfc.nasa.gov/4851" }
+  ],
+  "limits": [
+    "Brightness is an estimate, so expect to be off by a step or two.",
+    "Some military satellites are not on the public list, so they are missing.",
+    "It doesn't know about clouds, trees or buildings.",
+    "It has been tested in a desktop browser and a simulated phone, not on many real phones yet."
+  ],
+  "know": [
+    "A satellite is always falling. It keeps missing.",
+    "You see them at dusk because they are still in sunlight.",
+    "The TV ones, 36,000 km up, never move in your sky."
+  ]
+}

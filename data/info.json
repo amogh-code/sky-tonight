@@ -1,0 +1,19 @@
+{
+ "made": "2026-12-23T16:43:51.000Z",
+ "objects": 15865,
+ "onOrbit": 34080,
+ "counts": {
+  "active": 15739,
+  "stations": 11,
+  "visual": 154,
+  "last-30-days": 0,
+  "gnss": 0,
+  "weather": 0,
+  "resource": 0,
+  "science": 0,
+  "fengyun-1c-debris": 0,
+  "cosmos-2251-debris": 0,
+  "iridium-33-debris": 0,
+  "cosmos-1408-debris": 0
+ }
+}
